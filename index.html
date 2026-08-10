@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Omogosibo Joshua | Mechanical Engineering</title>
+    <style>
+        /* Base Styles & Light Mode */
+        body { 
+            font-family: 'Segoe UI', system-ui, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background-color: #f0f2f5; 
+            color: #1c1e21; 
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        /* Header */
+        header { 
+            background-color: #003366; 
+            color: #ffffff; 
+            padding: 3rem 1rem 2rem; 
+            text-align: center; 
+            border-bottom: 5px solid #ff9900;
+        }
+        header h1 { 
+            margin: 0; 
+            font-size: 2.5rem; 
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        header p {
+            font-size: 1.1rem;
+            color: #e4e6eb;
+            margin-top: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        #theme-toggle {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        #theme-toggle:active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .container { 
+            max-width: 800px; 
+            margin: 2rem auto; 
+            padding: 0 1.2rem; 
+        }
+
+        /* Welcome Sign */
+        .welcome-sign {
+            background: linear-gradient(135deg, #ff9900, #ffb84d);
+            color: #002244;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .welcome-sign h2 {
+            margin: 0 0 0.5rem 0;
+            font-size: 2rem;
+            border: none;
+        }
+        .welcome-sign p {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Sections */
+        .section { 
+            background: #ffffff; 
+            padding: 2rem; 
+            margin-bottom: 1.5rem; 
+            border-radius: 12px; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05); 
+            transition: background-color 0.3s;
+        }
+        h2 { 
+            color: #003366; 
+            border-bottom: 2px solid #e4e6eb; 
+            padding-bottom: 0.5rem; 
+            margin-top: 0;
+            font-size: 1.6rem;
+        }
+
+        .info-block {
+            margin-top: 1rem;
+            padding-left: 1rem;
+            border-left: 4px solid #ff9900;
+        }
+        
+        /* Contact Links Styling */
+        .contact-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 1rem;
+        }
+        .contact-list li {
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+        .contact-list a {
+            color: #003366;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        .contact-list a:hover {
+            color: #ff9900;
+            text-decoration: underline;
+        }
+
+        /* Gravity Dash Game Styles */
+        .game-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 1rem;
+            width: 100%;
+        }
+        
+        #gameCanvas {
+            background-color: #87CEEB;
+            border-radius: 8px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+            border: 4px solid #003366;
+            touch-action: none; 
+            max-width: 100%;
+            height: auto;
+            cursor: pointer;
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 320px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #003366;
+        }
+
+        footer { 
+            text-align: center; 
+            padding: 2rem 0; 
+            color: #7f8c8d; 
+            font-size: 0.9rem;
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            background-color: #121212;
+            color: #e4e6eb;
+        }
+        body.dark-mode .section {
+            background-color: #1e1e1e;
+            box-shadow: 0 2px 8px rgba(255,255,255,0.05);
+        }
+        body.dark-mode h2 {
+            color: #ffb84d;
+            border-bottom-color: #333;
+        }
+        body.dark-mode .welcome-sign {
+            background: linear-gradient(135deg, #cc7a00, #995c00);
+            color: #ffffff;
+        }
+        body.dark-mode .score-board {
+            color: #ffb84d;
+        }
+        body.dark-mode #gameCanvas {
+            background-color: #1a2938;
+            border-color: #ffb84d;
+        }
+        body.dark-mode .contact-list a {
+            color: #ffb84d;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Omogosibo Joshua</h1>
+        <p>Mechanical Engineering | FUPRE</p>
+        <button id="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+    </header>
+
+    <div class="container">
+        
+        <!-- WELCOME SIGN -->
+        <div class="welcome-sign">
+            <h2>👋 Welcome to My Space!</h2>
+            <p>Glad you stopped by. Take a look around or challenge my high score on the game below.</p>
+        </div>
+
+        <!-- ABOUT ME SECTION -->
+        <div class="section">
+            <h2>About Me</h2>
+            <p>Hello! I am <strong>Omogosibo Joshua</strong>, a proud Mechanical Engineering student at the <strong>Federal University of Petroleum Resources, Effurun (FUPRE)</strong>.</p>
+            
+            <div class="info-block">
+                <h3>My Focus</h3>
+                <p>I am passionate about building a strong foundation in mechanical design, applied physics, and structural engineering. Whether it is mastering complex mathematical formulas or working on technical drafting like AutoCAD, I am always focused on practical problem-solving.</p>
+            </div>
+        </div>
+
+        <!-- BOREDOM KILLER GAME SECTION -->
+        <div class="section">
+            <h2>Boredom Killer: FUPRE Gravity Dash</h2>
+            <p><strong>How to play:</strong> Tap the game screen to make the block jump and trigger sound effects. Dodge the green pillars and beat your friends!</p>
+            
+            <div class="game-wrapper">
+                <div class="score-board">
+                    <span>Score: <span id="current-score">0</span></span>
+                    <span>High Score: <span id="high-score">0</span></span>
+                </div>
+                <canvas id="gameCanvas" width="320" height="400"></canvas>
+            </div>
+        </div>
+
+        <!-- CONTACT SECTION -->
+        <div class="section">
+            <h2>Get In Touch</h2>
+            <p>Want to talk engineering, school projects, or just say hello? Reach out to me directly:</p>
+            
+            <ul class="contact-list">
+                <li>📧 Email: <a href="mailto:omogosibojoshua@gmail.com">omogosibojoshua@gmail.com</a></li>
+                <li>📞 Phone: <a href="tel:09068174691">09068174691</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Omogosibo Joshua. FUPRE Mechanical Engineering.</p>
+    </footer>
+
+    <script>
+        // --- DARK MODE LOGIC ---
+        const body = document.body;
+        const button = document.getElementById('theme-toggle');
+        const savedTheme = localStorage.getItem('joshua_theme');
+        
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-mode');
+            button.textContent = '☀️ Light Mode';
+        }
+
+        function toggleTheme() {
+            body.classList.toggle('dark-mode');
+            if (body.classList.contains('dark-mode')) {
+                button.textContent = '☀️ Light Mode';
+                localStorage.setItem('joshua_theme', 'dark');
+            } else {
+                button.textContent = '🌙 Dark Mode';
+                localStorage.setItem('joshua_theme', 'light');
+            }
+        }
+
+        // --- BUILT-IN AUDIO SYNTHESIZER FOR SOUND EFFECTS ---
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        // Play a short jump blip sound
+        function playJumpSound() {
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                let osc = audioCtx.createOscillator();
+                let gain = audioCtx.createGain();
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(600, audioCtx.currentTime + 0.1);
+                
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.1);
+            } catch(e) {
+                // Ignore if audio isn't allowed yet by browser
+            }
+        }
+
+        // Play a game over crash sound
+        function playGameOverSound() {
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                let osc = audioCtx.createOscillator();
+                let gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(200, audioCtx.currentTime);
+                osc.frequency.linearRampToValueAtTime(50, audioCtx.currentTime + 0.3);
+                
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            } catch(e) {
+                // Ignore
+            }
+        }
+
+        // --- GRAVITY DASH GAME LOGIC ---
+        const canvas = document.getElementById("gameCanvas");
+        const ctx = canvas.getContext("2d");
+        const currentScoreEl = document.getElementById("current-score");
+        const highScoreEl = document.getElementById("high-score");
+
+        let frames = 0;
+        let score = 0;
+        let highScore = localStorage.getItem("joshua_game_highscore") || 0;
+        highScoreEl.innerText = highScore;
+        let gameState = "START"; 
+
+        const player = {
+            x: 50,
+            y: 150,
+            width: 20,
+            height: 20,
+            velocity: 0,
+            gravity: 0.25,
+            jump: -5.5,
+            
+            draw() {
+                ctx.fillStyle = body.classList.contains('dark-mode') ? "#ffb84d" : "#003366";
+                ctx.fillRect(this.x, this.y, this.width, this.height);
+            },
+            
+            update() {
+                this.velocity += this.gravity;
+                this.y += this.velocity;
+                
+                if (this.y + this.height >= canvas.height) {
+                    this.y = canvas.height - this.height;
+                    if (gameState === "PLAYING") {
+                        playGameOverSound();
+                    }
+                    gameState = "GAMEOVER";
+                }
+                if (this.y <= 0) {
+                    this.y = 0;
+                    this.velocity = 0;
+                }
+            },
+            
+            flap() {
+                this.velocity = this.jump;
+                playJumpSound();
+            }
+        };
+
+        const pipes = {
+            items: [],
+            width: 40,
+            gap: 120, 
+            dx: 2.5,  
+            
+            draw() {
+                for (let i = 0; i < this.items.length; i++) {
+                    let p = this.items[i];
+                    ctx.fillStyle = "#2ecc71"; 
+                    ctx.fillRect(p.x, 0, this.width, p.topHeight);
+                    ctx.fillRect(p.x, p.topHeight + this.gap, this.width, canvas.height - (p.topHeight + this.gap));
+                }
+            },
+            
+            update() {
+                if (frames % 90 === 0) {
+                    let minHeight = 40;
+                    let maxHeight = canvas.height - this.gap - minHeight;
+                    let topHeight = Math.floor(Math.random() * (maxHeight - minHeight + 1) + minHeight);
+                    
+                    this.items.push({
+                        x: canvas.width,
+                        topHeight: topHeight,
+                        passed: false
+                    });
+                }
+                
+                for (let i = 0; i < this.items.length; i++) {
+                    let p = this.items[i];
+                    p.x -= this.dx;
+                    
+                    if (
+                        player.x + player.width > p.x && 
+                        player.x < p.x + this.width &&
+                        (player.y < p.topHeight || player.y + player.height > p.topHeight + this.gap)
+                    ) {
+                        if (gameState === "PLAYING") {
+                            playGameOverSound();
+                        }
+                        gameState = "GAMEOVER";
+                    }
+                    
+                    if (p.x + this.width < player.x && !p.passed) {
+                        score++;
+                        currentScoreEl.innerText = score;
+                        p.passed = true;
+                    }
+                    
+                    if (p.x + this.width < 0) {
+                        this.items.shift();
+                        i--;
+                    }
+                }
+            },
+            
+            reset() {
+                this.items = [];
+            }
+        };
+
+        function drawText(text1, text2) {
+            ctx.fillStyle = body.classList.contains('dark-mode') ? "#ffffff" : "#003366";
+            ctx.font = "bold 24px 'Segoe UI'";
+            ctx.textAlign = "center";
+            ctx.fillText(text1, canvas.width / 2, canvas.height / 2 - 20);
+            ctx.font = "16px 'Segoe UI'";
+            ctx.fillText(text2, canvas.width / 2, canvas.height / 2 + 15);
+        }
+
+        function loop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            if (gameState === "START") {
+                player.draw();
+                drawText("GRAVITY DASH", "Tap inside here to Start");
+            } 
+            else if (gameState === "PLAYING") {
+                pipes.update();
+                pipes.draw();
+                player.update();
+                player.draw();
+                frames++;
+            } 
+            else if (gameState === "GAMEOVER") {
+                pipes.draw();
+                player.draw();
+                drawText("GAME OVER!", "Tap to Restart");
+                
+                if (score > highScore) {
+                    highScore = score;
+                    localStorage.setItem("joshua_game_highscore", highScore);
+                    highScoreEl.innerText = highScore;
+                }
+            }
+            
+            requestAnimationFrame(loop);
+        }
+
+        canvas.addEventListener("pointerdown", function(e) {
+            e.preventDefault(); 
+            
+            if (gameState === "START") {
+                gameState = "PLAYING";
+                player.flap();
+            } 
+            else if (gameState === "PLAYING") {
+                player.flap();
+            } 
+            else if (gameState === "GAMEOVER") {
+                pipes.reset();
+                player.y = 150;
+                player.velocity = 0;
+                score = 0;
+                currentScoreEl.innerText = score;
+                frames = 0;
+                gameState = "START";
+            }
+        });
+
+        loop();
+    </script>
+</body>
+  </html>
+                                                    
